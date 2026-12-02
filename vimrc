@@ -155,6 +155,7 @@ require("lazy").setup({
   },
 
   -- ai completion
+  --[[
   {
     'Exafunction/windsurf.vim',
     config = function ()
@@ -162,8 +163,9 @@ require("lazy").setup({
       vim.keymap.set('i', '<c-;>', function() return vim.fn['codeium#CycleCompletions'](1) end, { expr = true, silent = true })
       vim.keymap.set('i', '<c-,>', function() return vim.fn['codeium#CycleCompletions'](-1) end, { expr = true, silent = true })
       vim.keymap.set('i', '<c-x>', function() return vim.fn['codeium#Clear']() end, { expr = true, silent = true })
-    end
+    end,
   },
+  --]]
 
   -- lsp
   {
@@ -424,9 +426,22 @@ vim.keymap.set("n", "<leader>nf", ":NvimTreeFindFile<CR>", { desc = "Find curren
 
 
 -- Command aliases for NERDTree compatibility
-vim.api.nvim_create_user_command("NerdTreeToggle", "NvimTreeToggle", {})
-vim.api.nvim_create_user_command("NerdTree", "NvimTreeToggle", {})
-vim.api.nvim_create_user_command("NERDTreeToggle", "NvimTreeToggle", {})
-vim.api.nvim_create_user_command("NERDTree", "NvimTreeToggle", {})
+-- Always open the tree at the current file's directory and reveal the file
+local function nerd_tree_toggle()
+  local bufname = vim.api.nvim_buf_get_name(0)
+  local path = (bufname ~= "" and vim.fn.filereadable(bufname) == 1)
+      and vim.fn.fnamemodify(bufname, ":p:h")
+    or vim.loop.cwd()
+  require("nvim-tree.api").tree.toggle({
+    path = path,
+    find_file = true,
+    focus = true,
+  })
+end
+
+vim.api.nvim_create_user_command("NerdTreeToggle", nerd_tree_toggle, {})
+vim.api.nvim_create_user_command("NerdTree", nerd_tree_toggle, {})
+vim.api.nvim_create_user_command("NERDTreeToggle", nerd_tree_toggle, {})
+vim.api.nvim_create_user_command("NERDTree", nerd_tree_toggle, {})
 
 --
