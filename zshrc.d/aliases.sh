@@ -24,4 +24,6 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
     alias vsc="open -a 'WindSurf'"
     alias mvim='open -a MacVim'
     alias lsport="netstat -anvp tcp | awk 'NR<3 || /LISTEN/'"
+elif [[ "$OSTYPE" == "linux"* ]]; then
+    alias zed='~/Applications/Zed.AppImage'
 fi

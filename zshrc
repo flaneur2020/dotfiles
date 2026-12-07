@@ -45,3 +45,7 @@ export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
 export LDFLAGS="-L/opt/homebrew/opt/llvm/lib"
 export CPPFLAGS="-I/opt/homebrew/opt/llvm/include"
 export LIBCLANG_PATH="/opt/homebrew/opt/llvm/lib"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/yazhou/.local/bin:$PATH"

@@ -154,12 +154,12 @@ require("lazy").setup({
     end,
   },
 
-  -- ai completion
+  -- ai completion (Codeium/windsurf disabled)
   --[[
   {
     'Exafunction/windsurf.vim',
     config = function ()
-      vim.keymap.set('i', '<C-g>', function () return vim.fn['codeium#Accept']() end, { expr = true, silent = true })
+      vim.keymap.set('i', '<C-g>', function() return vim.fn['codeium#Accept']() end, { expr = true, silent = true })
       vim.keymap.set('i', '<c-;>', function() return vim.fn['codeium#CycleCompletions'](1) end, { expr = true, silent = true })
       vim.keymap.set('i', '<c-,>', function() return vim.fn['codeium#CycleCompletions'](-1) end, { expr = true, silent = true })
       vim.keymap.set('i', '<c-x>', function() return vim.fn['codeium#Clear']() end, { expr = true, silent = true })
@@ -278,6 +278,28 @@ require("lazy").setup({
           end
         end,
       })
+    end,
+  },
+
+  -- Idris 2 language support (requires idris2 + idris2-lsp on PATH)
+  {
+    "idris-community/idris2-nvim",
+    ft = "idris2",
+    dependencies = {
+      "MunifTanjim/nui.nvim",
+      "neovim/nvim-lspconfig",
+    },
+    config = function()
+      require("idris2").setup({})
+    end,
+  },
+
+  -- Lean 4 language support (requires lean/lake on PATH via elan)
+  {
+    "Julian/lean.nvim",
+    event = { "BufReadPre *.lean", "BufNewFile *.lean" },
+    init = function()
+      vim.g.lean_config = { mappings = true }
     end,
   },
 
