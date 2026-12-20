@@ -176,9 +176,11 @@ bootstrap_herdr() {
     info "Linked: herdr/${keys_src} -> ~/.config/herdr-app/keys.json"
 
     mkdir -p "$HOME/.config/herdr-app/mods"
-    rm -rf "$HOME/.config/herdr-app/mods/pane-cycle"
-    ln -sfn "${DOTFILES_DIR}/herdr/mods/pane-cycle" "$HOME/.config/herdr-app/mods/pane-cycle"
-    info "Linked: herdr/mods/pane-cycle -> ~/.config/herdr-app/mods/pane-cycle"
+    for mod in pane-cycle spaces-agents; do
+        rm -rf "$HOME/.config/herdr-app/mods/${mod}"
+        ln -sfn "${DOTFILES_DIR}/herdr/mods/${mod}" "$HOME/.config/herdr-app/mods/${mod}"
+        info "Linked: herdr/mods/${mod} -> ~/.config/herdr-app/mods/${mod}"
+    done
 
     mkdir -p "$HOME/.config/herdr-app/layouts"
     ln -sfn "${DOTFILES_DIR}/herdr/layouts/my-main.json" "$HOME/.config/herdr-app/layouts/my-main.json"
