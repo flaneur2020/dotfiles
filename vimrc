@@ -341,16 +341,19 @@ require("lazy").setup({
   -- Highlight, edit, and navigate code
   {
     "nvim-treesitter/nvim-treesitter",
+    branch = "main", -- master is frozen and incompatible with Neovim 0.12+
+    lazy = false,
     build = ":TSUpdate",
-    opts = {
-      ensure_installed = { "bash", "c", "diff", "html", "lua", "luadoc", "markdown", "vim", "vimdoc", "starlark" },
-      auto_install = true,
-      highlight = {
-        enable = true,
-        additional_vim_regex_highlighting = { "ruby" },
-      },
-      indent = { enable = true, disable = { "ruby" } },
-    },
+    config = function()
+      require("nvim-treesitter").setup({})
+      require("nvim-treesitter").install({
+        "bash", "c", "css", "diff", "dockerfile", "git_config", "git_rebase",
+        "gitcommit", "gitignore", "go", "gomod", "gosum", "groovy", "hcl",
+        "html", "html_tags", "javascript", "json", "lua", "luadoc", "make",
+        "markdown", "markdown_inline", "python", "rust", "scss", "starlark",
+        "toml", "tsx", "typescript", "vim", "vimdoc", "yaml",
+      })
+    end,
   },
 
   -- Colorscheme
@@ -395,6 +398,16 @@ require("lazy").setup({
       current_line_blame = false, -- set true to show blame info inline
     },
   },
+})
+
+-- Treesitter highlighting and indent for languages with an installed parser
+vim.api.nvim_create_autocmd("FileType", {
+  callback = function(args)
+    local ok = pcall(vim.treesitter.start, args.buf)
+    if ok and vim.bo[args.buf].filetype ~= "ruby" then
+      vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
+  end,
 })
 
 -- Filetype detection for .fizz files
